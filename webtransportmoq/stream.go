@@ -36,7 +36,11 @@ func (s *Stream) Stop(code uint32) {
 	s.stream.CancelRead(webtransport.StreamErrorCode(code))
 }
 
+// SetReliableBoundary implements moqtransport.SendStream.
+func (s *Stream) SetReliableBoundary() {}
+
 // StreamID implements moqtransport.Stream.
+// webtransport-go v0.10 removed StreamID from stream types.
 func (s *Stream) StreamID() uint64 {
-	return uint64(s.stream.StreamID())
+	return 0
 }

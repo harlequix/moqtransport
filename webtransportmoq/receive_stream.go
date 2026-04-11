@@ -22,6 +22,7 @@ func (r *ReceiveStream) Stop(code uint32) {
 }
 
 // StreamID implements moqtransport.ReceiveStream
+// webtransport-go v0.10 removed StreamID from stream types.
 func (r *ReceiveStream) StreamID() uint64 {
-	return uint64(r.stream.StreamID())
+	return 0
 }

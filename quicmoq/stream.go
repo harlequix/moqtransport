@@ -36,6 +36,11 @@ func (s *Stream) Stop(code uint32) {
 	s.stream.CancelRead(quic.StreamErrorCode(code))
 }
 
+// SetReliableBoundary implements moqtransport.SendStream.
+func (s *Stream) SetReliableBoundary() {
+	s.stream.SetReliableBoundary()
+}
+
 // StreamID implements moqtransport.Stream.
 func (s *Stream) StreamID() uint64 {
 	return uint64(s.stream.StreamID())

@@ -77,6 +77,11 @@ type SendStream interface {
 	// Reset closes the stream and stops retransmitting outstanding data.
 	Reset(uint32)
 
+	// SetReliableBoundary marks all data written so far as reliable.
+	// When the stream is later reset, the reliable prefix is still delivered.
+	// This enables QUIC RESET_STREAM_AT (draft-ietf-quic-reliable-stream-reset).
+	SetReliableBoundary()
+
 	// StreamID returns the ID of the stream
 	StreamID() uint64
 }

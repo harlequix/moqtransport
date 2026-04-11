@@ -26,6 +26,11 @@ func (s *SendStream) Close() error {
 	return s.stream.Close()
 }
 
+// SetReliableBoundary implements moqtransport.SendStream.
+func (s *SendStream) SetReliableBoundary() {
+	s.stream.SetReliableBoundary()
+}
+
 // StreamID implements moqtransport.SendStream
 func (s *SendStream) StreamID() uint64 {
 	return uint64(s.stream.StreamID())

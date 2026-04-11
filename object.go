@@ -1,5 +1,7 @@
 package moqtransport
 
+import "time"
+
 type ObjectForwardingPreference int
 
 const (
@@ -14,4 +16,5 @@ type Object struct {
 	ForwardingPreference ObjectForwardingPreference
 	SubGroupID           uint64
 	Payload              []byte
+	RxTime               time.Time // when the object was received from the QUIC stream
 }

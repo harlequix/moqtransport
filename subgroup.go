@@ -83,6 +83,20 @@ func (s *Subgroup) WriteObject(objectID uint64, payload []byte) (int, error) {
 	return len(payload), nil
 }
 
+// SetReliableBoundary marks all data written to this subgroup's stream so far
+// as reliable. When the stream is later reset, the reliable prefix (containing
+// complete objects) is still delivered to the receiver.
+func (s *Subgroup) SetReliableBoundary() {
+	s.stream.SetReliableBoundary()
+}
+
+// Reset resets the subgroup's stream, discarding any data after the last
+// reliable boundary. Use after SetReliableBoundary to implement partial
+// delivery (RESET_STREAM_AT).
+func (s *Subgroup) Reset(code uint32) {
+	s.stream.Reset(code)
+}
+
 // Close closes the subgroup.
 func (s *Subgroup) Close() error {
 	return s.stream.Close()

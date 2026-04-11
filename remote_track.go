@@ -158,6 +158,7 @@ func (t *RemoteTrack) readStream(parser objectMessageParser) error {
 			SubGroupID: m.SubgroupID,
 			ObjectID:   m.ObjectID,
 			Payload:    payload,
+			RxTime:     m.HeaderRxTime,
 		})
 	}
 	return nil

@@ -76,6 +76,42 @@ func (c *MockSendStreamCloseCall) DoAndReturn(f func() error) *MockSendStreamClo
 	return c
 }
 
+// SetReliableBoundary mocks base method.
+func (m *MockSendStream) SetReliableBoundary() {
+	m.ctrl.T.Helper()
+	m.ctrl.Call(m, "SetReliableBoundary")
+}
+
+// SetReliableBoundary indicates an expected call of SetReliableBoundary.
+func (mr *MockSendStreamMockRecorder) SetReliableBoundary() *MockSendStreamSetReliableBoundaryCall {
+	mr.mock.ctrl.T.Helper()
+	call := mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetReliableBoundary", reflect.TypeOf((*MockSendStream)(nil).SetReliableBoundary))
+	return &MockSendStreamSetReliableBoundaryCall{Call: call}
+}
+
+// MockSendStreamSetReliableBoundaryCall wrap *gomock.Call
+type MockSendStreamSetReliableBoundaryCall struct {
+	*gomock.Call
+}
+
+// Return rewrite *gomock.Call.Return
+func (c *MockSendStreamSetReliableBoundaryCall) Return() *MockSendStreamSetReliableBoundaryCall {
+	c.Call = c.Call.Return()
+	return c
+}
+
+// Do rewrite *gomock.Call.Do
+func (c *MockSendStreamSetReliableBoundaryCall) Do(f func()) *MockSendStreamSetReliableBoundaryCall {
+	c.Call = c.Call.Do(f)
+	return c
+}
+
+// DoAndReturn rewrite *gomock.Call.DoAndReturn
+func (c *MockSendStreamSetReliableBoundaryCall) DoAndReturn(f func()) *MockSendStreamSetReliableBoundaryCall {
+	c.Call = c.Call.DoAndReturn(f)
+	return c
+}
+
 // Reset mocks base method.
 func (m *MockSendStream) Reset(arg0 uint32) {
 	m.ctrl.T.Helper()

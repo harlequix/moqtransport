@@ -26,7 +26,11 @@ func (s *SendStream) Close() error {
 	return s.stream.Close()
 }
 
+// SetReliableBoundary implements moqtransport.SendStream.
+func (s *SendStream) SetReliableBoundary() {}
+
 // StreamID implements moqtransport.SendStream
+// webtransport-go v0.10 removed StreamID from stream types.
 func (s *SendStream) StreamID() uint64 {
-	return uint64(s.stream.StreamID())
+	return 0
 }

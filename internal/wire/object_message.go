@@ -3,6 +3,7 @@ package wire
 import (
 	"bufio"
 	"io"
+	"time"
 
 	"github.com/quic-go/quic-go/quicvarint"
 )
@@ -16,6 +17,7 @@ type ObjectMessage struct {
 	ObjectExtensionHeaders KVPList
 	ObjectStatus           ObjectStatus
 	ObjectPayload          []byte
+	HeaderRxTime           time.Time // when the first byte of this object's header was read
 }
 
 func (m *ObjectMessage) AppendSubgroup(buf []byte) []byte {
@@ -51,6 +53,7 @@ func (m *ObjectMessage) readSubgroup(r io.Reader) (err error) {
 	if err != nil {
 		return
 	}
+	m.HeaderRxTime = time.Now()
 
 	if m.ObjectExtensionHeaders != nil {
 		if err = m.ObjectExtensionHeaders.parseLengthReader(br); err != nil {
